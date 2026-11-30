@@ -1,0 +1,20 @@
+# Game files, system DLLs and anything built from them stay local.
+/generated/
+/build-xr/
+/inputs/
+/Mount/
+/recomp/work/
+/recomp/ios/Artwork/
+/recomp/ios/Assets.xcassets/
+*.dll
+*.exe
+*.asi
+*.pdb
+*.ipa
+*.metallib
+*.msscmp
+*.binka
+*.o
+*.log
+__pycache__/
+*.pyc

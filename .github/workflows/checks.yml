@@ -1,0 +1,16 @@
+name: checks
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unit checks (no game files needed)
+        run: |
+          python3 recomp/ios/test_app_resources.py
+          clang -std=c11 -Wall -Wextra -Werror -Irecomp/runtime recomp/conformance/present_layout_test.c -o /tmp/t1 && /tmp/t1
+          clang -std=c11 -Wall -Wextra -Werror -Irecomp/runtime recomp/conformance/touch_controls_test.c -o /tmp/t2 && /tmp/t2
