@@ -3,19 +3,17 @@
 A static recompiler and iOS runtime that turns **your own copy** of Minecraft: Xbox One Edition into a native ARM64
 iPhone / iPad app. The x86-64 code is translated to C ahead of time; there is no interpreter or JIT. Graphics run on Metal.
 
-**No game files or game code are in this repository, and no prebuilt IPA is offered.** The app you build contains a
-translation of the game's executable and shaders, plus Microsoft runtime code, so it is for your own devices only.
-Please don't share it.
+**No game files or game code are included in this source repository.** To run the app, you still need the `Mount` folder from your own copy of the game.
 
 Unofficial. Not affiliated with or endorsed by Mojang or Microsoft.
 
-## You need
+## Download the prebuilt IPA
 
-- A Mac with Xcode (and its Metal toolchain), and Python 3.12 with `pip install capstone==5.0.7`
-- Your own extracted `Mount` folder of the game
-- An iPhone or iPad on iOS / iPadOS 16.4 or later, and a way to sign and sideload apps
+Download `MCXONE.ipa` from the Assets section of the [v0.1 release](https://github.com/DevZer0D4Y/MCXONE-iOS/releases/tag/v0.1), then follow [Install and add the game files](#install-and-add-the-game-files). You can skip the build steps below.
 
-## Build
+## Build from source (optional)
+
+You need a Mac with Xcode (and its Metal toolchain), Python 3.12 with `pip install capstone==5.0.7`, and your own extracted `Mount` folder.
 
 1. Clone this repository.
 
@@ -49,7 +47,9 @@ Optional icon: on Windows, `recomp/ios/prepare_icons.ps1 -Source <image>` makes 
 
 ## Install and add the game files
 
-1. Sign and install your IPA with your usual sideloading tool. Keep the *Increased Memory Limit* and
+You need an iPhone or iPad running iOS / iPadOS 16.4 or later, a sideloading tool, and your own extracted `Mount` folder.
+
+1. Sign and install the downloaded or locally built IPA with your usual sideloading tool. Keep the *Increased Memory Limit* and
    *Extended Virtual Addressing* entitlements if your certificate allows them.
 2. Open the app once. It shows "Game files not found" and creates a `Mount` folder. Close it.
 3. In the Files app, copy the **whole contents** of your `Mount` folder to
@@ -66,7 +66,7 @@ Optional icon: on Windows, `recomp/ios/prepare_icons.ps1 -Source <image>` makes 
      mcxr.log                    <- log of the last run
    ```
 
-4. Open the app again. Use the same game files you built from: the app contains code translated from that executable.
+4. Open the app again. Use game files that match your build. If you compiled the IPA yourself, use the same game files you built from.
 
 ## Controls
 
